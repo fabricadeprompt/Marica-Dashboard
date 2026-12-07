@@ -1509,8 +1509,9 @@ function renderAgua() {
     });
 }
 
-// 2026-11-01 (marica-395) -- view confianca_marica_publica: % do tempo, desde a última
-// gravação de firmware, com o nível mostrado (real ou estimado) a até 2 cm do real.
+// 2026-11-01 (marica-395) -- view confianca_marica_publica: % do tempo com o nível
+// mostrado (real ou estimado) a até 2 cm do real. 2026-12-07 (marica-462): período =
+// últimos 7 dias (antes: desde a última gravação de firmware).
 async function carregarConfianca() {
     const el = document.getElementById('card-confianca');
     const det = document.getElementById('card-confianca-det');
@@ -1521,13 +1522,10 @@ async function carregarConfianca() {
         const pct = Number(c.confianca_pct);
         el.textContent = pct.toFixed(1) + '%';
         el.className = 'card-val ' + (pct >= 98 ? 'c-ok' : pct >= 95 ? 'c-warn' : 'c-err');
-        const nomes = { agua: 'Água', bomba: 'Bomba', controle: 'Controle' };
-        const d = new Date(c.desde);
-        const quando = d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
         const est = c.episodios > 0
             ? `estimado ${Number(c.estimado_pct).toFixed(0)}% (${c.episodios} ${c.episodios === 1 ? 'erro' : 'erros'} do sensor, diferença média ${Number(c.erro_medio_cm).toFixed(1)} cm, máx. ${Number(c.erro_max_cm).toFixed(1)} cm)`
             : `estimado ${Number(c.estimado_pct).toFixed(0)}%`;
-        det.textContent = `Desde a atualização ${nomes[c.caixa] || c.caixa} v${c.versao_nova} (${quando}) · leitura real ${Number(c.real_pct).toFixed(0)}% · ${est} · sem nível ${Number(c.sem_nivel_pct).toFixed(0)}%`;
+        det.textContent = `Últimos 7 dias · leitura real ${Number(c.real_pct).toFixed(0)}% · ${est} · sem nível ${Number(c.sem_nivel_pct).toFixed(0)}%`;
     } catch (e) {
         el.textContent = '—';
         det.textContent = 'Indisponível.';

@@ -540,19 +540,25 @@ function estadoBombaAtivos(bitmask) {
 // r.erros_ativos/r.ladrao_ativo/etc, que refletem o estado ATUAL, não histórico).
 // 2026-10-25 -- 9 e 10 são da Bomba v2.1/v2.3. 2, 3 e 7 não são mais enviados
 // (histórico). 0 também é o valor depois de um reinício da Bomba, sem desligamento.
+// 2026-12-10 (Bomba v2.8, marica-475/476) -- 12, 13 e 14 são o fim normal do
+// enchimento; 1, 5, 10 e 11 deixam de ser enviados (histórico). Um número nunca
+// é reaproveitado.
 const CAUSA_DESLIGA_BOMBA = {
     0: { label: 'Manual ou reinício',          cls: 'b-off'  },
-    1: { label: 'Nível cheio',                 cls: 'b-ok'   },
+    1: { label: 'Nível cheio (histórico)',     cls: 'b-ok'   },
     2: { label: 'Segurança excedida (histórico)', cls: 'b-err' },
     3: { label: 'Nível zero (histórico)',      cls: 'b-err'  },
-    4: { label: 'Silêncio da Água',            cls: 'b-warn' },
-    5: { label: 'Timeout de operação',         cls: 'b-err'  },
+    4: { label: 'Silêncio da Água (histórico)', cls: 'b-warn' },
+    5: { label: 'Timeout de operação (histórico)', cls: 'b-err' },
     6: { label: 'Ladrão (transbordo)',         cls: 'b-err'  },
     7: { label: 'Erro físico (histórico)',     cls: 'b-err'  },
     8: { label: 'OTA',                         cls: 'b-off'  },
     9: { label: 'Nível não sobe',              cls: 'b-err'  },
-    10: { label: 'Tempo esperado esgotado',    cls: 'b-warn' },
-    11: { label: 'Tempo de contingência',      cls: 'b-warn' },  // Bomba v2.5: Água em erro, parou pela estimativa
+    10: { label: 'Tempo esperado (histórico)', cls: 'b-warn' },
+    11: { label: 'Tempo de contingência (histórico)', cls: 'b-warn' },  // Bomba v2.5-v2.7
+    12: { label: 'Tempo de enchimento',        cls: 'b-ok'   },  // v2.8: tempo pela leitura real
+    13: { label: 'Tempo de enchimento (estimativa)', cls: 'b-ok' },  // v2.8: tempo pela estimativa
+    14: { label: 'Salvaguarda do sensor (28 cm)', cls: 'b-ok' },  // v2.8: subiu mais rápido que o previsto
 };
 
 function causaDesligamentoInfo(m) {
